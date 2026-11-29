@@ -7,10 +7,21 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <canvas width="900" height="600" id="gameCanvas">
+    <canvas width="900" height="600" id="gameCanvas"></canvas>
 
-    </canvas>
+    <script type="module">
+        import { startGame } from "../js/game.js";
+        import { getUsername } from "../js/sessionStorage.js";
+
+        document.addEventListener("DOMContentLoaded", function () {
+            let username = getUsername();
+
+            if (username === null || username === "") {
+                username = "Guest";
+            }
+
+            startGame(username);
+        });
+    </script>
 </body>
-<script type="module" src='../js/game.js'></script>
-<script type="module" src='../js/shapes.js'></script>
 </html>
