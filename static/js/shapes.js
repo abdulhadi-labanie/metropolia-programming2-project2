@@ -1,37 +1,58 @@
 /**
  * Purpose: Clear the entire canvas before drawing the next frame.
+ * Parameters: ctx (CanvasRenderingContext2D), width (Number), height (Number)
  * Return: void
  */
 export function clearCanvas(ctx, width, height) {
-    ctx.clearRect()
+    ctx.clearRect(0, 0, width, height);
 }
 
 /**
- * Purpose: Draw the conveyor belt, right-side item spawner box, left-side MIXED WASTE zone, and the four top bins.
+ * Purpose: Draw the conveyor belt, spawner box, MIXED WASTE zone, and the four top bins.
  * Parameters: ctx (CanvasRenderingContext2D), bins (Array<Object>)
  * Return: void
- * Calls: Canvas 2D drawing methods
  */
 export function drawEnvironment(ctx, bins) {
-
+    // To be completed by the UI/Shapes team member
 }
 
 /**
- * Purpose: Draw all active trash items currently moving along the conveyor belt.
+ * Purpose: Draw all active trash items with their temporary colors (1: purple, 2: blue, 3: green, 4: yellow).
  * Parameters: ctx (CanvasRenderingContext2D), conveyorItems (Array<Object>)
  * Return: void
- * Calls: Canvas 2D drawing methods
  */
 export function drawConveyorItems(ctx, conveyorItems) {
+    for (let i = 0; i < conveyorItems.length; i++) {
+        const item = conveyorItems[i];
 
+        switch (item.type) {
+            case 1:
+                ctx.fillStyle = "purple"; // plastic
+                break;
+            case 2:
+                ctx.fillStyle = "blue"; // glass
+                break;
+            case 3:
+                ctx.fillStyle = "green"; // bio
+                break;
+            case 4:
+                ctx.fillStyle = "yellow"; // cardboard
+                break;
+            default:
+                ctx.fillStyle = "gray";
+                break;
+        }
+
+        ctx.fillRect(item.x, item.y, item.size, item.size);
+    }
 }
 
 /**
- * Purpose: Draw the player character at its current coordinates, including the carried item if holding one.
+ * Purpose: Draw the player character as a red rectangle at its current coordinates.
  * Parameters: ctx (CanvasRenderingContext2D), character (Object)
  * Return: void
- * Calls: Canvas 2D drawing methods
  */
 export function drawCharacter(ctx, character) {
-
+    ctx.fillStyle = "red";
+    ctx.fillRect(character.x, character.y, character.width, character.height);
 }
