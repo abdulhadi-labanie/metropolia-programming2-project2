@@ -6,17 +6,28 @@
     <title>Main menu</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
-
 <body>
     <div class="container">
-    <h1>MAIN MENU</h1>
+        <h1>MAIN MENU</h1>
 
         <div class="content">
-        <button class="nappi">Start game</button>
-        <button class="nappi">Score board</button>
-        <button class="nappi">How to play</button>
+            <button id="btnStartGame" class="nappi">Start game</button>
+            <button id="btnScoreboard" class="nappi">Score board</button>
+            <button id="btnHowToPlay" class="nappi">How to play</button>
         </div>
     </div>
-    
+
+    <script type="module">
+        const startBtn = document.getElementById("btnStartGame");
+        const scoreboardBtn = document.getElementById("btnScoreboard");
+
+        startBtn.addEventListener("click", function () {
+            window.location.href = "index.html";
+        });
+
+        scoreboardBtn.addEventListener("click", function () {
+            window.location.href = "scoreboard.html";
+        });
+    </script>
 </body>
 </html>

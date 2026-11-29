@@ -3,14 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kiertäyskeskus</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/css/styles-login.css">
 </head>
 <body>
-    <canvas width="900" height="600" id="gameCanvas">
+    <header>
+        <h1>Sorting game</h1>
+    </header>
+    <div class="form">
+        <form action="#">
+            <label for="name">Username:</label>
+            <input type="text" id="name" name="name" /><br /><br /><br /><br />
 
-    </canvas>
+            <input type="submit" value="Login" class="submit"/>
+        </form>
+    </div>
+
+    <script type="module" src="/static/js/login.js"></script>
 </body>
-<script type="module" src='../js/game.js'></script>
-<script type="module" src='../js/shapes.js'></script>
 </html>

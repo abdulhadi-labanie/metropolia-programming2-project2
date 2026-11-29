@@ -5,7 +5,7 @@
  * Calls: sessionStorage.setItem()
  */
 export function saveUsername(username) {
-
+    sessionStorage.setItem("playerUsername", username);
 }
 
 /**
@@ -15,7 +15,7 @@ export function saveUsername(username) {
  * Calls: sessionStorage.getItem()
  */
 export function getUsername() {
-
+    return sessionStorage.getItem("playerUsername");
 }
 
 /**
@@ -25,5 +25,5 @@ export function getUsername() {
  * Calls: sessionStorage.removeItem()
  */
 export function clearUsername() {
-
+    sessionStorage.removeItem("playerUsername");
 }

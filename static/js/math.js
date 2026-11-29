@@ -1,11 +1,70 @@
 /**
- * Purpose: Calculate the character's new (x, y) coordinates based on direction and speed, clamped within canvas bounds.
- * Parameters: character (Object), direction (Object), canvasBounds (Object)
- * Return: Object ({ x: Number, y: Number })
+ * Purpose: Check if the character's next coordinates cross the canvas borders.
+ * Parameters: nextX (Number), nextY (Number), character (Object), canvasBounds (Object)
+ * Return: Boolean (true if colliding with border, false otherwise)
  * Calls: None
  */
-export function calculateCharacterPosition(character, direction, canvasBounds) {
+export function checkBorderCollision(nextX, nextY, character, canvasBounds) {
+    const borderLeft = 0;
+    const borderTop = 0;
+    const borderRight = canvasBounds.width - character.width;
+    const borderBottom = canvasBounds.height - character.height;
 
+    if (nextX < borderLeft) {
+        return true;
+    }
+    if (nextX > borderRight) {
+        return true;
+    }
+    if (nextY < borderTop) {
+        return true;
+    }
+    if (nextY > borderBottom) {
+        return true;
+    }
+
+    return false;
+}
+
+/**
+ * Purpose: Check if the character's next coordinates collide with any item on the field.
+ * Parameters: nextX (Number), nextY (Number), character (Object), items (Array<Object>)
+ * Return: Boolean (true if colliding with an object, false otherwise)
+ * Calls: None
+ */
+export function checkObjectsCollision(nextX, nextY, character, items) {
+    for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+
+        const overlapX = nextX < item.x + item.size && nextX + character.width > item.x;
+        const overlapY = nextY < item.y + item.size && nextY + character.height > item.y;
+
+        if (overlapX && overlapY) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+/**
+ * Purpose: Calculate the character's new (x, y) coordinates if no border or object collision occurs.
+ * Parameters: character (Object), direction (Object), canvasBounds (Object), items (Array<Object>)
+ * Return: Object ({ x: Number, y: Number })
+ * Calls: checkBorderCollision(), checkObjectsCollision()
+ */
+export function calculateCharacterPosition(character, direction, canvasBounds, items) {
+    const nextX = character.x + (direction.dx * character.speed);
+    const nextY = character.y + (direction.dy * character.speed);
+
+    const hitsBorder = checkBorderCollision(nextX, nextY, character, canvasBounds);
+    const hitsObject = checkObjectsCollision(nextX, nextY, character, items);
+
+    if (hitsBorder === false && hitsObject === false) {
+        return { x: nextX, y: nextY };
+    } else {
+        return { x: character.x, y: character.y };
+    }
 }
 
 /**
@@ -15,7 +74,7 @@ export function calculateCharacterPosition(character, direction, canvasBounds) {
  * Calls: None
  */
 export function findNearbyConveyorItem(character, conveyorItems, pickupRange) {
-
+    // To be implemented in Phase 2 (E key pickup)
 }
 
 /**
@@ -25,7 +84,7 @@ export function findNearbyConveyorItem(character, conveyorItems, pickupRange) {
  * Calls: None
  */
 export function findNearbyBin(character, bins, dropRange) {
-
+    // To be implemented in Phase 2 (E key drop)
 }
 
 /**
@@ -35,5 +94,5 @@ export function findNearbyBin(character, bins, dropRange) {
  * Calls: None
  */
 export function calculateBonusTime(isCorrectBin, currentBeltSpeed) {
-
+    // To be implemented in Phase 2 (Scoring & Bonus Time)
 }
