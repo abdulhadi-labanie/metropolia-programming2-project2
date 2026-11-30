@@ -35,10 +35,16 @@ export function createInitailGameState(savedUsername, canvasWidth, canvasHeight)
 
         // Temporary test items migrated from teammate's code
         conveyorItems: [
-            { type: 1, x: canvasWidth / 2 - 330, y: canvasHeight / 2 - 300, size: 40 },
-            { type: 2, x: canvasWidth / 2 - 230, y: canvasHeight / 2 - 300, size: 40 },
-            { type: 3, x: canvasWidth / 2 - 130, y: canvasHeight / 2 - 300, size: 40 },
-            { type: 4, x: canvasWidth / 2 + 270, y: canvasHeight / 2 - 300, size: 40 }
+            { type: 1, x: canvasWidth / 2 - 450, y: canvasHeight / 2 - 50, size: 80 },
+            { type: 2, x: canvasWidth / 2 + 370, y: canvasHeight / 2 - 250, size: 80 },
+            { type: 3, x: canvasWidth / 2 - 450, y: canvasHeight / 2 - 250, size: 80 },
+            { type: 4, x: canvasWidth / 2 + 370, y: canvasHeight / 2 - 50, size: 80 }
+        ],
+
+        conveyorBelt: [
+            { type: 1, x: canvasWidth / 2 - 400, y: canvasHeight / 2 + 200, width: 900, height: 80 },
+            { type: 2, x: canvasWidth / 2 - 450, y: canvasHeight / 2 + 175, width: 80, height: 125},
+            { type: 3, x: canvasWidth / 2 + 370, y: canvasHeight / 2 + 175, width: 80, height: 125}
         ]
     };
 }

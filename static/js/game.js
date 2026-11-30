@@ -1,7 +1,7 @@
 import { createInitailGameState } from "./state.js";
 import { initKeyboardControls, getMovementDirection } from "./input.js";
 import { calculateCharacterPosition } from "./math.js";
-import { clearCanvas, drawConveyorItems, drawCharacter } from "./shapes.js";
+import { clearCanvas, drawConveyorItems, drawCharacter, drawEnvironment } from "./shapes.js";
 
 let gameState = null;
 let canvas = null;
@@ -79,7 +79,8 @@ function runActiveGameStep() {
         gameState.character,
         direction,
         gameState.canvasBounds,
-        gameState.conveyorItems
+        gameState.conveyorItems,
+        gameState.conveyorBelt
     );
 
     gameState.character.x = newPosition.x;
@@ -88,6 +89,7 @@ function runActiveGameStep() {
     clearCanvas(ctx, canvas.width, canvas.height);
     drawConveyorItems(ctx, gameState.conveyorItems);
     drawCharacter(ctx, gameState.character);
+    drawEnvironment(ctx, gameState.conveyorBelt);
 }
 
 /**

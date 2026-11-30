@@ -12,8 +12,26 @@ export function clearCanvas(ctx, width, height) {
  * Parameters: ctx (CanvasRenderingContext2D), bins (Array<Object>)
  * Return: void
  */
-export function drawEnvironment(ctx, bins) {
+export function drawEnvironment(ctx, conveyor) {
     // To be completed by the UI/Shapes team member
+    for (let i = 0; i < conveyor.length; i++) {
+        const conveyorBelt = conveyor[i];
+
+        switch (conveyorBelt.type) {
+            case 1:
+                ctx.fillStyle = "#544a4a";
+                break;
+            case 2:
+                ctx.fillStyle = "#373030";
+                break;
+            case 3:
+                ctx.fillStyle = "#373030";
+                break;
+        }
+
+        ctx.fillRect(conveyorBelt.x, conveyorBelt.y, conveyorBelt.width, conveyorBelt.height);
+    }
+
 }
 
 /**
