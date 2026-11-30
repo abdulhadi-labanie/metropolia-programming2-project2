@@ -47,20 +47,34 @@ export function checkObjectsCollision(nextX, nextY, character, items) {
     return false;
 }
 
+export function checkConveyorCollision(nextX, nextY, character, conveyorParts){
+for (let i = 0; i < conveyorParts.length; i++) {
+        const part = conveyorParts[i];
+
+        const overlapX = nextX < part.x + part.width && nextX + character.width > part.x;
+        const overlapY = nextY < part.y + part.height && nextY + character.height > part.y;
+        if (overlapX && overlapY) {
+            return true;
+        }
+    }
+    return false;
+}
+
 /**
  * Purpose: Calculate the character's new (x, y) coordinates if no border or object collision occurs.
  * Parameters: character (Object), direction (Object), canvasBounds (Object), items (Array<Object>)
  * Return: Object ({ x: Number, y: Number })
  * Calls: checkBorderCollision(), checkObjectsCollision()
  */
-export function calculateCharacterPosition(character, direction, canvasBounds, items) {
+export function calculateCharacterPosition(character, direction, canvasBounds, items, conveyorParts) {
     const nextX = character.x + (direction.dx * character.speed);
     const nextY = character.y + (direction.dy * character.speed);
 
     const hitsBorder = checkBorderCollision(nextX, nextY, character, canvasBounds);
     const hitsObject = checkObjectsCollision(nextX, nextY, character, items);
+    const hitConveyor = checkConveyorCollision(nextX, nextY, character, conveyorParts)
 
-    if (hitsBorder === false && hitsObject === false) {
+    if (hitsBorder === false && hitsObject === false && hitConveyor == false) {
         return { x: nextX, y: nextY };
     } else {
         return { x: character.x, y: character.y };

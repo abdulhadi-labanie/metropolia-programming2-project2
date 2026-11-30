@@ -24,9 +24,6 @@ export function drawEnvironment(ctx, conveyor) {
             case 2:
                 ctx.fillStyle = "#373030";
                 break;
-            case 3:
-                ctx.fillStyle = "#373030";
-                break;
         }
 
         ctx.fillRect(conveyorBelt.x, conveyorBelt.y, conveyorBelt.width, conveyorBelt.height);
