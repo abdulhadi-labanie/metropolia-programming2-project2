@@ -1,11 +1,13 @@
 import { createInitailGameState } from "./state.js";
 import { initKeyboardControls, getMovementDirection } from "./input.js";
 import { calculateCharacterPosition } from "./math.js";
-import { clearCanvas, drawConveyorItems, drawCharacter, drawEnvironment } from "./shapes.js";
+import { clearCanvas, drawContainers, drawCharacter, drawEnvironment } from "./shapes.js";
 
 let gameState = null;
 let canvas = null;
 let ctx = null;
+const itemSpawnInterval = 5000;
+let spawnTime ;
 
 /**
  * Purpose: Initialize canvas, keyboard controls, game state, and start the main animation loop.
@@ -22,7 +24,9 @@ export function startGame(username) {
 
     initKeyboardControls(handleCharacterInteract);
     gameState = createInitailGameState(username, canvasWidth, canvasHeight);
-
+    console.log(gameState.startTime)
+    spawnTime = gameState.startTime+itemSpawnInterval;
+    console.log(spawnTime)
     requestAnimationFrame(mainTimeContainer);
 }
 
@@ -34,7 +38,6 @@ export function startGame(username) {
 function updateTime() {
     const now = Date.now();
     const remainingMs = gameState.endTime - now;
-
     if (remainingMs > 0) {
         gameState.playerData.timeLeftMs = remainingMs;
     } else {
@@ -42,6 +45,14 @@ function updateTime() {
     }
 
     gameState.playerData.timePlayedMs = now - gameState.startTime;
+}
+
+function spawnItem(){//checks if enough time has passed to spawn 
+    const now = Date.now();
+    if(now >= spawnTime){
+        console.log("item spawns")//put draw Items in here
+        spawnTime = spawnTime + itemSpawnInterval;
+    }
 }
 
 /**
@@ -62,8 +73,9 @@ function mainTimeContainer() {
         return;
     }
 
-    runActiveGameStep();
 
+    runActiveGameStep();
+    spawnItem();
     requestAnimationFrame(mainTimeContainer);
 }
 
@@ -87,7 +99,7 @@ function runActiveGameStep() {
     gameState.character.y = newPosition.y;
 
     clearCanvas(ctx, canvas.width, canvas.height);
-    drawConveyorItems(ctx, gameState.conveyorItems);
+    drawContainers(ctx, gameState.conveyorItems);
     drawCharacter(ctx, gameState.character);
     drawEnvironment(ctx, gameState.conveyorBelt);
 }

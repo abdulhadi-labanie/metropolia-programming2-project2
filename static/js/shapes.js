@@ -33,12 +33,12 @@ export function drawEnvironment(ctx, conveyor) {
 
 /**
  * Purpose: Draw all active trash items with their temporary colors (1: purple, 2: blue, 3: green, 4: yellow).
- * Parameters: ctx (CanvasRenderingContext2D), conveyorItems (Array<Object>)
+ * Parameters: ctx (CanvasRenderingContext2D), containersArray (Array<Object>)
  * Return: void
  */
-export function drawConveyorItems(ctx, conveyorItems) {
-    for (let i = 0; i < conveyorItems.length; i++) {
-        const item = conveyorItems[i];
+export function drawContainers(ctx, containersArray) {
+    for (let i = 0; i < containersArray.length; i++) {
+        const item = containersArray[i];
 
         switch (item.type) {
             case 1:
