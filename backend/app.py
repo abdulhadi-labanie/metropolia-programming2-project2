@@ -1,32 +1,28 @@
-from flask import Flask, request, Response, jsonify, redirect
-import json , os
+from flask import Flask, request, jsonify, redirect
+from data_manager import load_scores
 
+app = Flask(__name__, static_folder="../static", static_url_path="/static")
 
-app = Flask(__name__)
+@app.route("/")
+def index():
+    """Redirect root URL directly to the login page."""
+    return redirect("/static/html/index.html")
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_FILE = os.path.join(BASE_DIR, "..", "data", "players_data.json")
-
-def load_scores():
-    if not os.path.exists(DATA_FILE):
-        return []
-
-    with open(DATA_FILE, "r", encoding="utf-8") as file:
-        content = file.read().strip()
-        if content == "":
-            return []
-
-        return json.loads(content)
-    
 
 @app.route('/api/scores', methods=['GET'])
-def index():
-    return jsonify(DATA_FILE)
+def get_all_scores():
+    scores = load_scores()
+
+    if scores is None:
+        return jsonify({"error": "Failed to load leaderboard data"}), 500
+    
+    return jsonify(scores), 200
 
 
-@app.route('api/score', methods=['POST'])
+@app.route('/api/scores', methods=['POST'])
 def import_player_result():
     return
+
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=3000, use_reloader=True)
