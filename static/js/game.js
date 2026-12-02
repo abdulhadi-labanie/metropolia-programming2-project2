@@ -1,13 +1,14 @@
 import { createInitailGameState } from "./state.js";
 import { initKeyboardControls, getMovementDirection } from "./input.js";
 import { calculateCharacterPosition } from "./math.js";
-import { clearCanvas, drawContainers, drawCharacter, drawEnvironment } from "./shapes.js";
+import { clearCanvas, drawContainers, drawCharacter, drawEnvironment, drawItems } from "./shapes.js";
 
 let gameState = null;
 let canvas = null;
 let ctx = null;
-const itemSpawnInterval = 5000;
-let spawnTime ;
+const itemSpawnInterval = 1000;
+let spawnTime;
+let itemAmount = 0;// can't be more than 4 at the same time
 
 /**
  * Purpose: Initialize canvas, keyboard controls, game state, and start the main animation loop.
@@ -50,8 +51,10 @@ function updateTime() {
 function spawnItem(){//checks if enough time has passed to spawn 
     const now = Date.now();
     if(now >= spawnTime){
-        console.log("item spawns")//put draw Items in here
         spawnTime = spawnTime + itemSpawnInterval;
+        return true
+    }else{
+        return false
     }
 }
 
@@ -75,7 +78,13 @@ function mainTimeContainer() {
 
 
     runActiveGameStep();
-    spawnItem();
+    let canSpawnItem = spawnItem();
+    if (canSpawnItem == true && itemAmount<4){
+        let newItem = { type: Math.floor(Math.random() * 5), x: canvas.width / 2 -30, y: canvas.height / 2 - 30, size: 30 }
+        gameState.items.push(newItem);
+        itemAmount++;
+        console.log(gameState.items)
+    }
     requestAnimationFrame(mainTimeContainer);
 }
 
@@ -102,6 +111,9 @@ function runActiveGameStep() {
     drawContainers(ctx, gameState.conveyorItems);
     drawCharacter(ctx, gameState.character);
     drawEnvironment(ctx, gameState.conveyorBelt);
+    if(gameState.items!=[]){
+        drawItems(ctx, gameState.items)
+    }
 }
 
 /**
