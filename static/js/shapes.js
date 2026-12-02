@@ -61,7 +61,30 @@ export function drawContainers(ctx, containersArray) {
         ctx.fillRect(item.x, item.y, item.size, item.size);
     }
 }
+export function drawItems(ctx, itemsArray) {
+    for (let count = 0; count < itemsArray.length; count++) {
+        const item = itemsArray[count];
+        switch (item.type) {
+            case 1:
+                ctx.fillStyle = "purple"; // plastic
+                break;
+            case 2:
+                ctx.fillStyle = "blue"; // glass
+                break;
+            case 3:
+                ctx.fillStyle = "green"; // bio
+                break;
+            case 4:
+                ctx.fillStyle = "yellow"; // cardboard
+                break;
+            default:
+                ctx.fillStyle = "gray";
+                break;
+        }
 
+        ctx.fillRect(item.x, item.y, item.size, item.size);
+    }
+}
 /**
  * Purpose: Draw the player character as a red rectangle at its current coordinates.
  * Parameters: ctx (CanvasRenderingContext2D), character (Object)

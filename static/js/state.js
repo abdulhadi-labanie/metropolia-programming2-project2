@@ -45,6 +45,9 @@ export function createInitailGameState(savedUsername, canvasWidth, canvasHeight)
             { type: 1, x: canvasWidth / 2 - 400, y: canvasHeight / 2 + 200, width: 900, height: 80 },
             { type: 2, x: canvasWidth / 2 - 450, y: canvasHeight / 2 + 175, width: 80, height: 125},
             { type: 2, x: canvasWidth / 2 + 370, y: canvasHeight / 2 + 175, width: 80, height: 125}
+        ],
+        items:[
+            
         ]
     };
 }
