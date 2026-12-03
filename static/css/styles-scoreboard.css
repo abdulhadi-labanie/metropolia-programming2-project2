@@ -1,10 +1,12 @@
 body {
     margin: 0px;
-    background-color: bisque;
+    background-color: #AEDEAC;
 }
 h1 {
     padding-top: 30px;
     padding-bottom: 30px;
+    color:#265632;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 #body_flexbox {
@@ -15,7 +17,7 @@ h1 {
 }
 
 .tulokset {
-    background-color: rgb(235, 196, 129);
+    background-color: #3DB17B;
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
