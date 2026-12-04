@@ -1,41 +1,75 @@
 body {
-    background-color: #AEDEAC;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
+  background-color: #aedeac;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
+
 canvas {
-    background-color: #EEE8BA;
+  background-color: #eee8ba;
 }
 
 h1 {
-    padding: 30px;
-    color: #2C653B;
+  padding: 30px;
+  color: #2c653b;
 }
 
-.container {   
-    width: 500px; 
+.container {
+  width: 500px;
 }
 
 .content {
-    background-color: #3DB17B;
-    display: grid;
-    gap: 30px;
-    padding: 50px;
-    
+  background-color: #3db17b;
+  display: grid;
+  gap: 30px;
+  padding: 50px;
 }
 
 .nappi {
-    padding: 10px;
-    background-color: #EEE8BA;
-    color: black;
+  padding: 10px;
+  background-color: #eee8ba;
+  color: black;
 }
 
 .nappi a:hover {
-    color: #464436;
+  color: #464436;
+}
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-overlay.show {
+  display: block;
+}
+
+.modal-header {
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;
+}
+
+.stats-table {
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;
 }
