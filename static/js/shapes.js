@@ -77,9 +77,6 @@ export function drawItems(ctx, itemsArray) {
             case 4:
                 ctx.fillStyle = "yellow"; // cardboard
                 break;
-            default:
-                ctx.fillStyle = "gray";
-                break;
         }
 
         ctx.fillRect(item.x, item.y, item.size, item.size);
