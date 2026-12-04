@@ -1,6 +1,8 @@
 import { createInitailGameState } from "./state.js";
 import { initKeyboardControls, getMovementDirection } from "./input.js";
 import { calculateCharacterPosition } from "./math.js";
+import { clearCanvas, drawContainers, drawCharacter, drawEnvironment } from "./shapes.js";
+import { showGameOverModal } from "./ui.js";
 import { clearCanvas, drawContainers, drawCharacter, drawEnvironment, drawItems } from "./shapes.js";
 
 let gameState = null;
@@ -141,4 +143,6 @@ export function addBonusTime(bonusMs) {
  */
 async function handleGameOver() {
     console.log("Game Over! Final Data:", gameState.playerData);
+
+    showGameOverModal(gameState.playerData);
 }

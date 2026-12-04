@@ -7,7 +7,31 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <canvas width="900" height="600" id="gameCanvas"></canvas>
+    <canvas width="900" height="600" id="gameCanvas" style="border:1px solid black"></canvas>
+
+    <div id="gameover-modal" class="modal-overlay">
+        <div class="modal-header">
+            <h1 id="modal-header">Game Over!</h1>
+            <h2 id="modal-header">Round Statistics</h2>
+
+            <table class="stats-table">
+                <tr>
+                    <th>Player</th>
+                    <th>Score</th>
+                    <th>Time played</th>
+                </tr>
+                <tr>
+                    <td id="player-username"></td>
+                    <td id="player-score"></td>
+                    <td id="player-time"></td>
+                </tr>
+            </table>
+
+            <button id="play-again">Play again</button>
+            <button id="main-menu">Main menu</button>
+        </div>
+
+    </div>
 
     <script type="module">
         import { startGame } from "../js/game.js";
