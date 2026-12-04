@@ -89,6 +89,18 @@ export function calculateCharacterPosition(character, direction, canvasBounds, i
  */
 export function findNearbyConveyorItem(character, conveyorItems, pickupRange) {
     // To be implemented in Phase 2 (E key pickup)
+    let itemId = -1;
+    for(let count = 0; count < conveyorItems.length; count ++){
+        const item = conveyorItems[count];
+        const withinXrange = character.x <= item.x + item.size + pickupRange && character.x + character.width >= item.x - pickupRange;
+        const withinYrange = character.y <= item.y + item.size + pickupRange && character.y + character.height >= item.y - pickupRange;
+        
+        if(withinXrange && withinYrange){
+            itemId = count;
+            break;
+        }
+    }
+    return itemId
 }
 
 /**
