@@ -7,10 +7,11 @@ import { clearCanvas, drawContainers, drawCharacter, drawEnvironment, drawItems 
 let gameState = null;
 let canvas = null;
 let ctx = null;
-const itemSpawnInterval = 1000;
+const itemSpawnInterval = 3000;
 let spawnTime;
 let itemAmount = 0;// can't be more than 4 at the same time
 let itemPickedUp = false;
+let pickeUpItemId;
 
 /**
  * Purpose: Initialize canvas, keyboard controls, game state, and start the main animation loop.
@@ -81,7 +82,7 @@ function mainTimeContainer() {
     runActiveGameStep();
     let canSpawnItem = spawnItem();
     if (canSpawnItem == true && itemAmount<4){
-        let newItem = { type: Math.floor(Math.random() * 5), x: canvas.width / 2 -30, y: canvas.height / 2 - 30, size: 30 }
+        let newItem = { type: Math.floor(Math.random() * 5), x: canvas.width / 2 + 370, y: canvas.height / 2 + 215, size: 40 }
         gameState.items.push(newItem);
         itemAmount++;
         console.log(gameState.items)
@@ -115,6 +116,17 @@ function runActiveGameStep() {
     if(gameState.items!=[]){
         drawItems(ctx, gameState.items)
     }
+    if(gameState.items!=[]){
+        console.log('vlknfkdhj')
+        for(let itemId=0; itemId<gameState.items.length; itemId++){
+            if(itemId!=pickeUpItemId){
+                if(gameState.items[itemId].x<=0){
+                    gameState.items[itemId].x = canvas.width / 2 + 370
+                }
+                gameState.items[itemId].x = gameState.items[itemId].x-3;
+            }
+        }
+    }
 }
 
 /**
@@ -130,6 +142,7 @@ export function handleCharacterInteract() {
         let nearbyItem = findNearbyConveyorItem(gameState.character, gameState.items, pickupRange);
         if(nearbyItem!=-1){
             console.log(nearbyItem)
+            pickeUpItemId = nearbyItem;
             itemPickedUp = true;
         }else{
             console.log("fuck you")
