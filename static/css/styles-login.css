@@ -2,7 +2,7 @@ body {
     margin: 0px;
     display: grid;
     justify-content: center;
-    background-color: lightpink;
+    background-color: #AEDEAC;
 }
 
 header {
@@ -10,8 +10,13 @@ header {
     padding: 30px;
 }
 
+h1 {
+    color: #265632;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
 .form {
-    background-color: rgb(170, 155, 255);
+    background-color: #3DB17B;
     display: grid;
     justify-content: center;
     padding-top: 4rem; 
@@ -20,8 +25,15 @@ header {
     height: 200px;  
     text-align: center; 
     box-shadow: 0 0 10px black;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
 .submit {
+    background-color: #EEE8BA;
     padding: 10px 24px;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+#name {
+    background-color: #EEE8BA;
 }

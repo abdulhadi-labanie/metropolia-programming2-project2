@@ -15,7 +15,8 @@ canvas {
 
 h1 {
     padding: 30px;
-    color: #2C653B;
+    color: #265632;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .container {   
@@ -27,13 +28,14 @@ h1 {
     display: grid;
     gap: 30px;
     padding: 50px;
-    
+    box-shadow: 0 0 10px black;
 }
 
 .nappi {
     padding: 10px;
     background-color: #EEE8BA;
     color: black;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
 .nappi a:hover {
