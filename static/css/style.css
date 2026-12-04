@@ -73,3 +73,10 @@ h1 {
   border-radius: 10px;
   position: relative;
 }
+
+.timer {
+  background-color:#eee8ba;
+  padding-right: 10px;
+  padding-left: 10px;
+  border: solid;
+}
