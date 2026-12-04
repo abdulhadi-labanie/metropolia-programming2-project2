@@ -47,6 +47,13 @@ function updateTime() {
     }
 
     gameState.playerData.timePlayedMs = now - gameState.startTime;
+
+    const display = document.getElementById("play-time");
+    let seconds = Math.floor((remainingMs / 1000) % 60);
+    display.textContent = `0: ${seconds}`;
+    if (seconds === 0) {
+        seconds = 0;
+    }
 }
 
 function spawnItem(){//checks if enough time has passed to spawn 
