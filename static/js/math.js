@@ -110,7 +110,20 @@ export function findNearbyConveyorItem(character, conveyorItems, pickupRange) {
  * Calls: None
  */
 export function findNearbyBin(character, bins, dropRange) {
-    // To be implemented in Phase 2 (E key drop)
+    for (const bin of bins) {
+        const withinXRange =
+            character.x <= bin.x + bin.size + dropRange &&
+            character.x + character.width >= bin.x - dropRange;
+        const withinYRange =
+            character.y <= bin.y + bin.size + dropRange &&
+            character.y + character.height >= bin.y - dropRange;
+
+        if (withinXRange && withinYRange) {
+            return bin;
+        }
+    }
+
+    return null;
 }
 
 /**

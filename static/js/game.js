@@ -1,6 +1,6 @@
 import { createInitailGameState } from "./state.js";
 import { initKeyboardControls, getMovementDirection } from "./input.js";
-import { calculateCharacterPosition, findNearbyConveyorItem } from "./math.js";
+import { calculateCharacterPosition, findNearbyBin, findNearbyConveyorItem } from "./math.js";
 import { showGameOverModal } from "./ui.js";
 import { clearCanvas, drawContainers, drawCharacter, drawEnvironment, drawItems } from "./shapes.js";
 
@@ -9,9 +9,9 @@ let canvas = null;
 let ctx = null;
 const itemSpawnInterval = 3000;
 let spawnTime;
-let itemAmount = 0;// can't be more than 4 at the same time
+let itemAmount = 0;// can't be more than 10 at the same time
 let itemPickedUp = false;
-let pickeUpItemId;
+let pickeUpItemId = null;
 
 /**
  * Purpose: Initialize canvas, keyboard controls, game state, and start the main animation loop.
@@ -88,8 +88,8 @@ function mainTimeContainer() {
 
     runActiveGameStep();
     let canSpawnItem = spawnItem();
-    if (canSpawnItem == true && itemAmount<4){
-        let newItem = { type: Math.floor(Math.random() * 5), x: canvas.width / 2 + 370, y: canvas.height / 2 + 215, size: 40 }
+    if (canSpawnItem == true && itemAmount<10){
+        let newItem = { type: Math.floor(Math.random() * (4 - 1 + 1)) + 1, x: canvas.width - 120, y: canvas.height / 2 + 215, size: 40 }
         gameState.items.push(newItem);
         itemAmount++;
         console.log(gameState.items)
@@ -124,14 +124,27 @@ function runActiveGameStep() {
         drawItems(ctx, gameState.items)
     }
     if(gameState.items!=[]){
-        console.log('vlknfkdhj')
         for(let itemId=0; itemId<gameState.items.length; itemId++){
-            if(itemId!=pickeUpItemId){
-                if(gameState.items[itemId].x<=0){
-                    gameState.items[itemId].x = canvas.width / 2 + 370
+            if(itemId!=pickeUpItemId && gameState.items[itemId].y>=canvas.height / 2 + 200){
+                if(gameState.items[itemId].x<= 80){
+                    gameState.items[itemId].x = canvas.width - 120;
+                    gameState.items[itemId].type = Math.floor(Math.random() * (4 - 1 + 1)) + 1;
                 }
                 gameState.items[itemId].x = gameState.items[itemId].x-3;
             }
+        }
+        if(itemPickedUp == true && pickeUpItemId!=null){
+            gameState.items[pickeUpItemId].x = gameState.character.x;
+            gameState.items[pickeUpItemId].y = gameState.character.y+10;
+        }
+    }
+    if (itemPickedUp && pickeUpItemId !== null) {
+        const nearbyBin = findNearbyBin(gameState.character, gameState.conveyorItems, 20);
+        if (nearbyBin !== null && gameState.items[pickeUpItemId] && nearbyBin.type == gameState.items[pickeUpItemId].type) {
+            gameState.items.splice(pickeUpItemId, 1);
+            itemAmount--;
+            itemPickedUp = false;
+            pickeUpItemId = null;
         }
     }
 }
@@ -144,10 +157,11 @@ function runActiveGameStep() {
 export function handleCharacterInteract() {
     if(itemPickedUp == true){
         itemPickedUp = false
+        pickeUpItemId = null;
     }else{
         let pickupRange = 20;
         let nearbyItem = findNearbyConveyorItem(gameState.character, gameState.items, pickupRange);
-        if(nearbyItem!=-1){
+        if(nearbyItem !== -1){
             console.log(nearbyItem)
             pickeUpItemId = nearbyItem;
             itemPickedUp = true;
@@ -155,7 +169,6 @@ export function handleCharacterInteract() {
             console.log("fuck you")
         }
     }
-    console.log(itemPickedUp)
 }
 
 /**
