@@ -1,6 +1,6 @@
 import { createInitailGameState } from "./state.js";
 import { initKeyboardControls, getMovementDirection } from "./input.js";
-import { calculateCharacterPosition } from "./math.js";
+import { calculateCharacterPosition, findNearbyConveyorItem } from "./math.js";
 import { showGameOverModal } from "./ui.js";
 import { clearCanvas, drawContainers, drawCharacter, drawEnvironment, drawItems } from "./shapes.js";
 
@@ -10,6 +10,7 @@ let ctx = null;
 const itemSpawnInterval = 1000;
 let spawnTime;
 let itemAmount = 0;// can't be more than 4 at the same time
+let itemPickedUp = false;
 
 /**
  * Purpose: Initialize canvas, keyboard controls, game state, and start the main animation loop.
@@ -17,18 +18,17 @@ let itemAmount = 0;// can't be more than 4 at the same time
  * Return: void
  */
 export function startGame(username) {
+    
     canvas = document.getElementById("gameCanvas");
     ctx = canvas.getContext("2d");
-
     // Read exact 900x600 dimensions directly from index.html
     const canvasWidth = canvas.width;
     const canvasHeight = canvas.height;
 
     initKeyboardControls(handleCharacterInteract);
     gameState = createInitailGameState(username, canvasWidth, canvasHeight);
-    console.log(gameState.startTime)
-    spawnTime = gameState.startTime+itemSpawnInterval;
-    console.log(spawnTime)
+    spawnTime = gameState.startTime + itemSpawnInterval;
+    console.log(gameState)
     requestAnimationFrame(mainTimeContainer);
 }
 
@@ -123,7 +123,19 @@ function runActiveGameStep() {
  * Return: void
  */
 export function handleCharacterInteract() {
-    // To be implemented next
+    if(itemPickedUp == true){
+        itemPickedUp = false
+    }else{
+        let pickupRange = 20;
+        let nearbyItem = findNearbyConveyorItem(gameState.character, gameState.items, pickupRange);
+        if(nearbyItem!=-1){
+            console.log(nearbyItem)
+            itemPickedUp = true;
+        }else{
+            console.log("fuck you")
+        }
+    }
+    console.log(itemPickedUp)
 }
 
 /**
