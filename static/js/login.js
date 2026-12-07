@@ -19,7 +19,7 @@ export function handleLoginSubmit(event) {
     }
 
     saveUsername(username);
-    window.location.href = "mainMenu.html";
+    window.location.href = "mainmenu.html";
 }
 
 document.addEventListener("DOMContentLoaded", initLoginPage);
