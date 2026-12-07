@@ -151,6 +151,7 @@ function runActiveGameStep() {
             pickeUpItemId = null;
 
             gameState.playerData.correctlySortedCount += 1;
+            gameState.playerData.score += 10;
             addBonusTime(gameState.bonusTimeMs);
         }
     }

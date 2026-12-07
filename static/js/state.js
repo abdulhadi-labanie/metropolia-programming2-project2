@@ -26,7 +26,8 @@ export function createInitailGameState(savedUsername, canvasWidth, canvasHeight)
             timePlayedMs: 0,
             timeLeftMs: 30000,
             itemsSpawnedCount: 4,
-            correctlySortedCount: 0
+            correctlySortedCount: 0,
+            score: 0
         },
 
         character: {
