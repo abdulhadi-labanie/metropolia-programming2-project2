@@ -151,6 +151,7 @@ function runActiveGameStep() {
             pickeUpItemId = null;
 
             gameState.playerData.correctlySortedCount += 1;
+            gameState.playerData.score = calculateScore(gameState.playerData.score);            
             addBonusTime(gameState.bonusTimeMs);
         }
     }
@@ -187,12 +188,26 @@ export function addBonusTime(bonusMs) {
     gameState.endTime = gameState.endTime + bonusMs;
 }
 
+export function calculateScore(currentScore, pointsPerItem = 100) {
+    return currentScore + pointsPerItem;
+}
+
+export function calculateFinalScore(currentScore, timePlayedMs) {
+    const timeBonus = Math.min(99, Math.floor(99 * (timePlayedMs / (timePlayedMs + 30000))));
+    return currentScore + timeBonus;
+}
+
 /**
  * Purpose: Execute post-game actions once time expires (show Game Over modal and POST playerData to backend).
  * Parameters: None
  * Return: Promise<void>
  */
 async function handleGameOver() {
+    gameState.playerData.score = calculateFinalScore(
+        gameState.playerData.score,
+        gameState.playerData.timePlayedMs
+    );
+
     console.log("Game Over! Final Data:", gameState.playerData);
 
     showGameOverModal(gameState.playerData);
