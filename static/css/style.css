@@ -17,6 +17,7 @@ canvas {
 h1 {
   padding: 30px;
   color: #2c653b;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .container {
@@ -28,12 +29,14 @@ h1 {
   display: grid;
   gap: 30px;
   padding: 50px;
+  box-shadow: 0 0 10px black;
 }
 
 .nappi {
   padding: 10px;
   background-color: #eee8ba;
   color: black;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
 .nappi a:hover {
@@ -74,9 +77,32 @@ h1 {
   position: relative;
 }
 
+.laatikko {
+  display: grid;
+}
+
 .timer {
-  background-color:#eee8ba;
+  display: flex;
+  justify-content: center;
+  gap: 20px; 
+}
+
+#play-time {
+  align-content: center;
+  background-color:#eee8ba; 
+  width: 60px;
+  height: 30px;
   padding-right: 10px;
   padding-left: 10px;
-  border: solid;
+  border: solid #1c6945;
+}
+
+#scores {
+  align-content: center;
+  background-color:#eee8ba;
+  width: 60px;
+  max-height: 50px;
+  padding-right: 10px;
+  padding-left: 10px;
+  border: solid #1c6945;
 }
