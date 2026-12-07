@@ -7,7 +7,6 @@ import { clearCanvas, drawContainers, drawCharacter, drawEnvironment, drawItems 
 let gameState = null;
 let canvas = null;
 let ctx = null;
-const itemSpawnInterval = 3000;
 let spawnTime;
 let itemAmount = 0;// can't be more than 10 at the same time
 let itemPickedUp = false;
@@ -28,7 +27,7 @@ export function startGame(username) {
 
     initKeyboardControls(handleCharacterInteract);
     gameState = createInitailGameState(username, canvasWidth, canvasHeight);
-    spawnTime = gameState.startTime + itemSpawnInterval;
+    spawnTime = gameState.startTime + gameState.spawnIntervalMs;    
     console.log(gameState)
     requestAnimationFrame(mainTimeContainer);
 }
@@ -60,7 +59,7 @@ function updateTime() {
 function spawnItem(){//checks if enough time has passed to spawn 
     const now = Date.now();
     if(now >= spawnTime){
-        spawnTime = spawnTime + itemSpawnInterval;
+        spawnTime = spawnTime + gameState.spawnIntervalMs;
         return true
     }else{
         return false
@@ -88,11 +87,11 @@ function mainTimeContainer() {
 
     runActiveGameStep();
     let canSpawnItem = spawnItem();
-    if (canSpawnItem == true && itemAmount<10){
-        let newItem = { type: Math.floor(Math.random() * (4 - 1 + 1)) + 1, x: canvas.width - 120, y: canvas.height / 2 + 215, size: 40 }
+    const spawnX = canvas.width - 120;
+    const isSpawnClear = gameState.items.every(item => Math.abs(item.x - spawnX) > 100);
+    if (canSpawnItem === true && gameState.items.length < gameState.maxItemsOnBelt && isSpawnClear) {
+        const newItem = {type: Math.floor(Math.random() * 4) + 1, x: spawnX,y: canvas.height / 2 + 215, size: 40};
         gameState.items.push(newItem);
-        itemAmount++;
-        console.log(gameState.items)
     }
     requestAnimationFrame(mainTimeContainer);
 }
@@ -120,31 +119,39 @@ function runActiveGameStep() {
     drawContainers(ctx, gameState.conveyorItems);
     drawCharacter(ctx, gameState.character);
     drawEnvironment(ctx, gameState.conveyorBelt);
-    if(gameState.items!=[]){
+
+    if(gameState.items.length > 0){
         drawItems(ctx, gameState.items)
     }
-    if(gameState.items!=[]){
-        for(let itemId=0; itemId<gameState.items.length; itemId++){
-            if(itemId!=pickeUpItemId && gameState.items[itemId].y>=canvas.height / 2 + 200){
-                if(gameState.items[itemId].x<= 80){
-                    gameState.items[itemId].x = canvas.width - 120;
-                    gameState.items[itemId].type = Math.floor(Math.random() * (4 - 1 + 1)) + 1;
+
+    if(gameState.items.length > 0){
+        for (let itemId = gameState.items.length - 1; itemId >= 0; itemId--) {
+            if (itemId !== pickeUpItemId && gameState.items[itemId].y >= canvas.height / 2 + 200) {
+                gameState.items[itemId].x -= gameState.beltSpeed;
+
+                if (gameState.items[itemId].x <= 80) {
+                        gameState.items.splice(itemId, 1);
+                        if (pickeUpItemId !== null && pickeUpItemId > itemId) {
+                            pickeUpItemId--;
+                        }
+                    }
                 }
-                gameState.items[itemId].x = gameState.items[itemId].x-3;
-            }
         }
         if(itemPickedUp == true && pickeUpItemId!=null){
             gameState.items[pickeUpItemId].x = gameState.character.x;
             gameState.items[pickeUpItemId].y = gameState.character.y+10;
         }
     }
+
     if (itemPickedUp && pickeUpItemId !== null) {
         const nearbyBin = findNearbyBin(gameState.character, gameState.conveyorItems, 20);
         if (nearbyBin !== null && gameState.items[pickeUpItemId] && nearbyBin.type == gameState.items[pickeUpItemId].type) {
             gameState.items.splice(pickeUpItemId, 1);
-            itemAmount--;
             itemPickedUp = false;
             pickeUpItemId = null;
+
+            gameState.playerData.correctlySortedCount += 1;
+            addBonusTime(gameState.bonusTimeMs);
         }
     }
 }
@@ -166,7 +173,7 @@ export function handleCharacterInteract() {
             pickeUpItemId = nearbyItem;
             itemPickedUp = true;
         }else{
-            console.log("fuck you")
+            console.log("False")
         }
     }
 }
