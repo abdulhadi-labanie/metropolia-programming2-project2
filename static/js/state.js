@@ -10,7 +10,8 @@ export function createInitailGameState(savedUsername, canvasWidth, canvasHeight)
         isRunning: true,
         startTime: now,
         endTime: now + 30000,
-        
+
+        // items settings
         bonusTimeMs: 1700,
         maxItemsOnBelt: 4,
         beltSpeed: 3.5,
@@ -20,12 +21,13 @@ export function createInitailGameState(savedUsername, canvasWidth, canvasHeight)
             width: canvasWidth,
             height: canvasHeight
         },
-
+        
+        // API POST this for backend
         playerData: {
             username: savedUsername,
             timePlayedMs: 0,
             timeLeftMs: 30000,
-            itemsSpawnedCount: 4,
+            itemsSpawnedCount: 0,
             correctlySortedCount: 0,
             score: 0
         },
