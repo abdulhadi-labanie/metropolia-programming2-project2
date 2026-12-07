@@ -2,6 +2,8 @@ from flask import Flask, request, jsonify, redirect
 from data_manager import load_scores
 
 app = Flask(__name__, static_folder="../static", static_url_path="/static")
+app.secret_key = os.getenv("SECRET_KEY", "recycling-game-secret-key")
+
 
 @app.route("/")
 def index():

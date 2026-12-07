@@ -46,10 +46,11 @@
         import { getUsername } from "../js/sessionStorage.js";
 
         document.addEventListener("DOMContentLoaded", function () {
-            let username = getUsername();
+            const username = getUsername();
 
-            if (username === null || username === "") {
-                username = "Guest";
+            if (!username || username.trim() === "") {
+                window.location.href = "index.html";
+                return;
             }
 
             startGame(username);
