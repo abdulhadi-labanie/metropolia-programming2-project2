@@ -24,8 +24,8 @@ export function showGameOverModal(playerData) {
         document.getElementById("player-username").innerText =
             playerData.username;
 
-        //document.getElementById("#player-score").textContent =
-            //playerData.score;
+        document.getElementById("player-score").textContent = 
+            playerData.score;
 
         document.getElementById("player-time").textContent =
             playerData.timePlayedMs / 1000;

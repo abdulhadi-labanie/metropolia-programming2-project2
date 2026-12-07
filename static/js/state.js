@@ -11,9 +11,9 @@ export function createInitailGameState(savedUsername, canvasWidth, canvasHeight)
         startTime: now,
         endTime: now + 30000,
         
-        bonusTimeMs: 2000,
-        maxItemsOnBelt: 3,
-        beltSpeed: 3,
+        bonusTimeMs: 1700,
+        maxItemsOnBelt: 4,
+        beltSpeed: 3.5,
         spawnIntervalMs: 1500,
 
         canvasBounds: {
