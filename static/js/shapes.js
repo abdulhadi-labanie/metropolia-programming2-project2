@@ -61,25 +61,29 @@ export function drawContainers(ctx, containersArray) {
         ctx.fillRect(item.x, item.y, item.size, item.size);
     }
 }
+let itemImage = new Image();
+itemImage.src = new URL("../sprites/playerDown.png", import.meta.url).href;
 export function drawItems(ctx, itemsArray) {
     for (let count = 0; count < itemsArray.length; count++) {
         const item = itemsArray[count];
         switch (item.type) {
             case 1:
-                ctx.fillStyle = "purple"; // plastic
+                itemImage.src = new URL("../sprites/plastic.png", import.meta.url).href; // plastic
+                ctx.drawImage(itemImage, item.x, item.y, item.size, item.size);
                 break;
             case 2:
-                ctx.fillStyle = "blue"; // glass
+                itemImage.src = new URL("../sprites/glass.png", import.meta.url).href; // glass
+                ctx.drawImage(itemImage, item.x, item.y, item.size, item.size);
                 break;
             case 3:
-                ctx.fillStyle = "green"; // bio
+                itemImage.src = new URL("../sprites/bio.png", import.meta.url).href; // bio
+                ctx.drawImage(itemImage, item.x, item.y, item.size, item.size);
                 break;
             case 4:
-                ctx.fillStyle = "yellow"; // cardboard
+                itemImage.src = new URL("../sprites/cardboard.png", import.meta.url).href; // cardboard
+                ctx.drawImage(itemImage, item.x, item.y, item.size, item.size);
                 break;
         }
-
-        ctx.fillRect(item.x, item.y, item.size, item.size);
     }
 }
 /**
@@ -87,7 +91,25 @@ export function drawItems(ctx, itemsArray) {
  * Parameters: ctx (CanvasRenderingContext2D), character (Object)
  * Return: void
  */
-export function drawCharacter(ctx, character) {
-    ctx.fillStyle = "red";
-    ctx.fillRect(character.x, character.y, character.width, character.height);
+let characterImage = new Image();
+characterImage.src = new URL("../sprites/playerDown.png", import.meta.url).href;
+export function drawCharacter(ctx, character, direction) {
+    switch (direction.directionName) {
+        case "up":
+            characterImage.src = new URL("../sprites/playerUp.png", import.meta.url).href;
+            ctx.drawImage(characterImage, character.x, character.y, character.width, character.height);
+            break;
+        case "down":
+            characterImage.src = new URL("../sprites/playerDown.png", import.meta.url).href;
+            ctx.drawImage(characterImage, character.x, character.y, character.width, character.height);
+            break;
+        case "left":
+            characterImage.src = new URL("../sprites/playerLeft.png", import.meta.url).href;
+            ctx.drawImage(characterImage, character.x, character.y, character.width, character.height);
+            break;
+        case "right":
+            characterImage.src = new URL("../sprites/playerRight.png", import.meta.url).href;
+            ctx.drawImage(characterImage, character.x, character.y, character.width, character.height);
+            break;
+    }
 }

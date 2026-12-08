@@ -42,19 +42,23 @@ export function initKeyboardControls(onInteractCallback) {
 export function getMovementDirection() {
     let dx = 0;
     let dy = 0;
-
+    let directionName = "down";
     if (pressedKeys.w) {
         dy = dy - 1;
+        directionName = "up";
     }
     if (pressedKeys.s) {
         dy = dy + 1;
+        directionName = "down";
     }
     if (pressedKeys.a) {
         dx = dx - 1;
+        directionName = "left";
     }
     if (pressedKeys.d) {
         dx = dx + 1;
+        directionName = "right";
     }
 
-    return { dx: dx, dy: dy };
+    return { dx: dx, dy: dy, directionName: directionName };
 }
