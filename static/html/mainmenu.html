@@ -13,12 +13,14 @@
         <div class="content">
             <button id="btnStartGame" class="nappi">Start game</button>
             <button id="btnScoreboard" class="nappi">Score board</button>
+            <button id="btnHowToPlay" class="nappi">How to play</button>
         </div>
     </div>
 
     <script type="module">
         const startBtn = document.getElementById("btnStartGame");
         const scoreboardBtn = document.getElementById("btnScoreboard");
+        const howToPlayBtn = document.getElementById("btnHowToPlay");
 
         startBtn.addEventListener("click", function () {
             window.location.href = "game.html";
@@ -26,6 +28,9 @@
 
         scoreboardBtn.addEventListener("click", function () {
             window.location.href = "scoreboard.html";
+        });
+        howToPlayBtn.addEventListener("click", function () {
+            window.location.href = "howtoplay.html";
         });
     </script>
 </body>
