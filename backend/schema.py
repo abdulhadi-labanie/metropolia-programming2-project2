@@ -11,8 +11,6 @@ class PlayerScoreCreate(BaseModel):
     itemsSpawnedCount: int
     correctlySortedCount: int
     score: int
-    totalItemsSpawnedcount: Optional[int]
-
 
     class Config:
         json_schema_extra = {
@@ -20,10 +18,9 @@ class PlayerScoreCreate(BaseModel):
                 "username": "Abdulhadi",
                 "timePlayedMs": 45200,
                 "timeLeftMs": 0,
-                "itemsSpawnedCount": 4,
+                "itemsSpawnedCount": 12,
                 "correctlySortedCount": 10,
                 "score": 1059,
-                "totalItemsSpawnedcount": 12
             }
         }
 
