@@ -49,11 +49,14 @@ function updateTime() {
     gameState.playerData.timePlayedMs = now - gameState.startTime;
 
     const display = document.getElementById("play-time");
+    let minutes = Math.floor(remainingMs / 60000)
     let seconds = Math.floor((remainingMs / 1000) % 60);
-    display.textContent = `0: ${seconds}`;
-    if (seconds === 0) {
-        seconds = 0;
-    }
+            if (seconds < 0) {
+            seconds = 0;
+        }   if (minutes < 0) {
+            minutes = 0;
+        }
+    display.textContent = `${minutes} : ${seconds}`;
 }
 
 function spawnItem(){//checks if enough time has passed to spawn 
@@ -189,7 +192,10 @@ export function addBonusTime(bonusMs) {
 }
 
 export function calculateScore(currentScore, pointsPerItem = 100) {
-    return currentScore + pointsPerItem;
+    const display = document.getElementById("scores");
+    let scores = currentScore + pointsPerItem;
+    display.textContent = scores;
+    return currentScore + pointsPerItem; 
 }
 
 export function calculateFinalScore(currentScore, timePlayedMs) {
