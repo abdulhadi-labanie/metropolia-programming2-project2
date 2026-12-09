@@ -2,7 +2,6 @@ from flask import Flask, request, jsonify, redirect
 from data_manager import load_scores
 
 app = Flask(__name__, static_folder="../static", static_url_path="/static")
-app.secret_key = os.getenv("SECRET_KEY", "recycling-game-secret-key")
 
 
 @app.route("/")
@@ -21,9 +20,6 @@ def get_all_scores():
     return jsonify(scores), 200
 
 
-@app.route('/api/scores', methods=['POST'])
-def import_player_result():
-    return
 
 
 if __name__ == '__main__':
