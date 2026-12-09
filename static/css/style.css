@@ -21,6 +21,12 @@ h1 {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+p {
+  padding: 30px;
+  color: #2c653b;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
 .container {
   width: 500px;
 }
@@ -109,11 +115,13 @@ h1 {
 }
 
 #screenshots{
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  gap: 1em;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 30%;
+}
+.infocard{
+  width: 30rem;
 }
 .screenshot{
-  max-width: 30rem;
+  width: 80%;
 }
