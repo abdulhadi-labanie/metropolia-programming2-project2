@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How To Play</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div id="screenshots">
+        <img class="screenshot" src="../sprites/screenshot1.png" alt="screenshot1">
+        <p>WASD - Liikumista</p>
+        <p></p>
+    </div>
+    <div>
+        <button id="btnStartGame" class="nappi">Play</button>
+        <button id="btnMainMenu" class="nappi">Bact to menu</button>
+    </div>
+</body>
+<script type="module">
+    const startBtn = document.getElementById("btnStartGame");
+    const mainMenuBtn = document.getElementById("btnMainMenu");
+
+    startBtn.addEventListener("click", function () {
+        window.location.href = "game.html";
+    });
+    
+    mainMenuBtn.addEventListener("click", function () {
+        window.location.href = "mainmenu.html";
+    });
+    </script>
+</html>

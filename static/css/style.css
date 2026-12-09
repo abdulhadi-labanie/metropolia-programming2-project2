@@ -8,6 +8,7 @@ body {
   height: 100%;
   margin: 0;
   padding: 0;
+  flex-direction: column;
 }
 
 canvas {
@@ -105,4 +106,14 @@ h1 {
   padding-right: 10px;
   padding-left: 10px;
   border: solid #1c6945;
+}
+
+#screenshots{
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 1em;
+}
+.screenshot{
+  max-width: 30rem;
 }
