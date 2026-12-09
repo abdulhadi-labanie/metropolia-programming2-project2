@@ -35,8 +35,8 @@ export function createInitailGameState(savedUsername, canvasWidth, canvasHeight)
         character: {
             x: canvasWidth / 2 - 50,
             y: canvasHeight / 2 - 50,
-            width: 50,
-            height: 50,
+            width: 100,
+            height: 100,
             speed: 5,
             carriedItem: null
         },

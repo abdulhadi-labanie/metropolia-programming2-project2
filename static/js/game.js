@@ -117,7 +117,7 @@ function runActiveGameStep() {
 
     clearCanvas(ctx, canvas.width, canvas.height);
     drawContainers(ctx, gameState.conveyorItems);
-    drawCharacter(ctx, gameState.character);
+    drawCharacter(ctx, gameState.character, direction);
     drawEnvironment(ctx, gameState.conveyorBelt);
 
     if(gameState.items.length > 0){
