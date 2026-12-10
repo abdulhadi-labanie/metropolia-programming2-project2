@@ -16,7 +16,6 @@ let pickeUpItemId = null;
 /**
  * Purpose: Initialize canvas, keyboard controls, game state, and start the main animation loop.
  * Parameters: username (String)
- * Return: void
  */
 export function startGame(username) {
     
@@ -35,8 +34,6 @@ export function startGame(username) {
 
 /**
  * Purpose: Calculate remaining and elapsed time in milliseconds and update gameState.playerData.
- * Parameters: None
- * Return: void
  */
 function updateTime() {
     const now = Date.now();
@@ -72,8 +69,6 @@ function spawnItem(){//checks if enough time has passed to spawn
 
 /**
  * Purpose: Main 60 FPS heartbeat loop that checks time expiration and drives active game steps.
- * Parameters: None
- * Return: void
  */
 function mainTimeContainer() {
     if (!gameState.isRunning) {
@@ -103,8 +98,6 @@ function mainTimeContainer() {
 
 /**
  * Purpose: Execute one frame of active gameplay by calling input, math, and shape modules.
- * Parameters: None
- * Return: void
  */
 function runActiveGameStep() {
     const direction = getMovementDirection();
@@ -164,8 +157,6 @@ function runActiveGameStep() {
 
 /**
  * Purpose: Handle the E key action to pick up a nearby conveyor item or drop a carried item into a matching bin.
- * Parameters: None
- * Return: void
  */
 export function handleCharacterInteract() {
     if(itemPickedUp == true){
@@ -188,7 +179,6 @@ export function handleCharacterInteract() {
 /**
  * Purpose: Extend the round's target endTime when the player sorts an item into the correct bin.
  * Parameters: bonusMs (Number)
- * Return: void
  */
 export function addBonusTime(bonusMs) {
     gameState.endTime = gameState.endTime + bonusMs;
@@ -208,7 +198,6 @@ export function calculateFinalScore(currentScore, timePlayedMs) {
 
 /**
  * Purpose: Execute post-game actions once time expires (show Game Over modal and POST playerData to backend).
- * Parameters: None
  * Return: Promise<void>
  */
 async function handleGameOver() {

@@ -8,7 +8,6 @@ const pressedKeys = {
 /**
  * Purpose: Bind keydown and keyup listeners for W/A/S/D movement and E interaction.
  * Parameters: onInteractCallback (Function)
- * Return: void
  */
 export function initKeyboardControls(onInteractCallback) {
     document.addEventListener("keydown", function (event) {
@@ -36,7 +35,6 @@ export function initKeyboardControls(onInteractCallback) {
 
 /**
  * Purpose: Read currently pressed W/A/S/D keys and return movement directions.
- * Parameters: None
  * Return: Object ({ dx: Number, dy: Number })
  */
 export function getMovementDirection() {
