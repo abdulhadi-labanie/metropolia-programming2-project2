@@ -126,7 +126,7 @@ export function findNearbyBin(character, bins, dropRange) {
  * Purpose: Verify if the dropped item matches the bin type and calculate bonus milliseconds to add.
  * Parameters: isCorrectBin (Boolean), currentBeltSpeed (Number)
  * Return: Number (Bonus time in milliseconds, or 0 if sorted into the wrong bin)
- */
 export function calculateBonusTime(isCorrectBin, currentBeltSpeed) {
     // To be implemented in Phase 2 (Scoring & Bonus Time)
 }
+*/
