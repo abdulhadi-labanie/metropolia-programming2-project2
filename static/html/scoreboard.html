@@ -4,33 +4,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scoreboard</title>
+    <title>Scoreboard - Recycling Center Game</title>
     <link rel="stylesheet" href="../css/styles-scoreboard.css">
 </head>
 
 <body>
-    <div id="body_flexbox">
-
+    <main class="scoreboard-wrapper">
         <h1>SCOREBOARD</h1>
 
-        <div class="tulokset">
-
-            <div class="score-header">
-                <span>Rank</span>
-                <span>Username</span>
-                <span>Time</span>
-                <span>Score</span>
+        <div class="scoreboard-card">
+            <div class="table-container">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th class="col-rank">Rank</th>
+                            <th class="col-username">Username</th>
+                            <th class="col-time">Time</th>
+                            <th class="col-score">Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <tr>
+                            <td colspan="4" class="empty-message">Loading top players...</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-
-            <div id="leaderboard">
-                <!-- Player results will be added here by JavaScript -->
-            </div>
-
         </div>
 
-    </div>
+        <button id="btnMainMenu" class="btn-back">Back to Main Menu</button>
+    </main>
 
-    <script src="../js/api.js" defer></script>
+    <script type="module">
+        import { fetchLeaderboardAPI } from "../js/api.js";
+        import { renderScoreboardTable } from "../js/ui.js";
+
+        document.addEventListener("DOMContentLoaded", async function () {
+            const backBtn = document.getElementById("btnMainMenu");
+
+            if (backBtn) {
+                backBtn.addEventListener("click", function () {
+                    window.location.href = "mainmenu.html";
+                });
+            }
+
+            const scores = await fetchLeaderboardAPI();
+            renderScoreboardTable(scores);
+        });
+        
+    </script>
 </body>
 
 </html>
