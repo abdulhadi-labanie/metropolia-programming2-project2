@@ -96,6 +96,7 @@ function mainTimeContainer() {
     if (canSpawnItem === true && gameState.items.length < gameState.maxItemsOnBelt && isSpawnClear) {
         const newItem = {type: Math.floor(Math.random() * 4) + 1, x: spawnX,y: canvas.height / 2 + 215, size: 40};
         gameState.items.push(newItem);
+        gameState.playerData.itemsSpawnedCount += 1;
     }
     requestAnimationFrame(mainTimeContainer);
 }
@@ -168,8 +169,9 @@ function runActiveGameStep() {
  */
 export function handleCharacterInteract() {
     if(itemPickedUp == true){
-        itemPickedUp = false
-        pickeUpItemId = null;
+        // itemPickedUp = false
+        // pickeUpItemId = null;
+        return;
     }else{
         let pickupRange = 20;
         let nearbyItem = findNearbyConveyorItem(gameState.character, gameState.items, pickupRange);
