@@ -34,5 +34,24 @@ export async function postPlayerResultAPI(playerData) {
  * Return: Promise<Array<Object>> (Array of player score records)
  */
 export async function fetchLeaderboardAPI() {
+    try {
+        const response = await fetch("/api/scores", {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
 
+        if (!response.ok) {
+            console.error("Failed to fetch leaderboard:", response.status);
+            return null;
+        }
+
+        const scores = await response.json();
+        return Array.isArray(scores) ? scores : [];
+
+    } catch (error) {
+        console.error("Network error while fetching leaderboard:", error);
+        return null;
+    }
 }
