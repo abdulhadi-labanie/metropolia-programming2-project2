@@ -4,7 +4,8 @@
 
 **Metropolia University of Applied Sciences — Group Project (Group 4)**
 
-🌐 **Live Demo:** [https://recycling-center-game.onrender.com](https://recycling-center-game.onrender.com)
+🌐 **Live Demo:** [https://recycling-center-game.onrender.com](https://recycling-center-game.onrender.com) <br>
+📽️ **Slices:** [https://docs.google.com/presentation/d/1QPgBulgqjNgdvW_vlleglnMYgUxmjC-bjedMqf0XMfo/edit?usp=sharing](https://docs.google.com/presentation/d/1QPgBulgqjNgdvW_vlleglnMYgUxmjC-bjedMqf0XMfo/edit?usp=sharing)
 
 ---
 
