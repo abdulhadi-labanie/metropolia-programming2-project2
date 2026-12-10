@@ -16,6 +16,13 @@ const ITEM_SPRITES = {
     4: loadSprite("../sprites/cardboard.png")  // cardboard
 };
 
+const CONTAINER_SPRITES = {
+    1: loadSprite("../sprites/plasticBin.png"),   // plastic
+    2: loadSprite("../sprites/glassBin.png"),     // glass
+    3: loadSprite("../sprites/bioBin.png"),       // bio
+    4: loadSprite("../sprites/cardboardBin.png")  // cardboard
+};
+
 const CHARACTER_SPRITES = {
     up: loadSprite("../sprites/playerUp.png"),
     down: loadSprite("../sprites/playerDown.png"),
@@ -55,32 +62,37 @@ export function drawEnvironment(ctx, conveyor) {
 }
 
 /**
- * Purpose: Draw all active trash items with their temporary colors (1: purple, 2: blue, 3: green, 4: yellow).
- * Parameters: ctx (CanvasRenderingContext2D), containersArray (Array<Object>)
+- Purpose: Draw all sorting containers using their preloaded sprites (with colored squares as fallback).
+- Parameters: ctx (CanvasRenderingContext2D), containersArray (Array<Object>)
  */
 export function drawContainers(ctx, containersArray) {
     for (let i = 0; i < containersArray.length; i++) {
         const item = containersArray[i];
+        const sprite = CONTAINER_SPRITES[item.type];
 
-        switch (item.type) {
-            case 1:
-                ctx.fillStyle = "purple"; // plastic
-                break;
-            case 2:
-                ctx.fillStyle = "blue"; // glass
-                break;
-            case 3:
-                ctx.fillStyle = "green"; // bio
-                break;
-            case 4:
-                ctx.fillStyle = "yellow"; // cardboard
-                break;
-            default:
-                ctx.fillStyle = "gray";
-                break;
+        if (sprite && sprite.complete && sprite.naturalWidth > 0) {
+            ctx.drawImage(sprite, item.x, item.y, item.size, item.size);
+        } else {
+            switch (item.type) {
+                case 1:
+                    ctx.fillStyle = "purple"; // plastic
+                    break;
+                case 2:
+                    ctx.fillStyle = "blue"; // glass
+                    break;
+                case 3:
+                    ctx.fillStyle = "green"; // bio
+                    break;
+                case 4:
+                    ctx.fillStyle = "yellow"; // cardboard
+                    break;
+                default:
+                    ctx.fillStyle = "gray";
+                    break;
+            }
+
+            ctx.fillRect(item.x, item.y, item.size, item.size);
         }
-
-        ctx.fillRect(item.x, item.y, item.size, item.size);
     }
 }
 
