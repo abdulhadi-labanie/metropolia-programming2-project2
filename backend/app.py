@@ -1,7 +1,9 @@
 import logging
 import os
 from flask import Flask, request, jsonify, redirect
+from pydantic import ValidationError
 from data_manager import load_scores, save_player_score
+from schema import PlayerScoreCreate
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOG_FILE = os.path.join(BASE_DIR, "error.log")
@@ -37,13 +39,20 @@ def get_all_scores():
 
 @app.route("/api/scores", methods=["POST"])
 def import_player_result():
-    player_data = request.get_json()
+    raw_data = request.get_json(silent=True)
+    if not raw_data:
+        return jsonify({"error": "Missing JSON payload"}), 400
 
-    if not player_data or player_data.get("timeLeftMs") != 0:
-        logger.warning("[!] Rejected invalid score payload: %s", player_data)
+    try:
+        validated_player = PlayerScoreCreate.model_validate(raw_data)
+
+    except ValidationError as error:
+        logger.warning("[!] Rejected invalid score payload: %s", error.errors())
         return jsonify({"error": "Invalid game data"}), 400
 
-    is_saved = save_player_score(player_data)
+
+    player_dict = validated_player.model_dump()
+    is_saved = save_player_score(player_dict)
 
     if not is_saved:
         return jsonify({"error": "Failed to save player score"}), 500
