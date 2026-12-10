@@ -14,8 +14,8 @@ export function handleLoginSubmit(event) {
     const nameInput = document.getElementById("name");
     const username = nameInput.value.trim();
 
-    if (username.length < 2 || username.length > 20) {
-        alert("Username must be between 2 and 20 characters.");
+    if (username.length < 3 || username.length > 20) {
+        alert("Username must be between 3 and 20 characters.");
         return;
     }
 
@@ -28,3 +28,5 @@ export function handleLoginSubmit(event) {
     saveUsername(username);
     window.location.href = "mainmenu.html";
 }
+
+document.addEventListener("DOMContentLoaded", initLoginPage);
