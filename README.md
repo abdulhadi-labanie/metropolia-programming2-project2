@@ -1,5 +1,5 @@
 # metropolia group project - group 4
-## Sorting Game
+## Recycling Center Game
 
 ## Game idea and objective:
 This project is a arcade game that you play in a web browser.
@@ -26,8 +26,6 @@ Database technologies: python Flask
 IDE: Visual Studio Code
 Version control: Git and GitHub
 APIs or external integrations:
-
-(miks käytettiin näitä)
 
 ## Instructions for running the application:
 
