@@ -1,5 +1,5 @@
-from pydantic import BaseModel, Field
-from typing import Literal, Optional
+from pydantic import BaseModel
+from typing import Literal
 
 
 class PlayerScoreCreate(BaseModel):
@@ -23,11 +23,3 @@ class PlayerScoreCreate(BaseModel):
                 "score": 1059,
             }
         }
-
-
-class ScoreSaveResponse(BaseModel):
-    """Response schema returned after processing a player's score"""
-
-    status: str = Field(..., description="Operation outcome: created, updated, or unchanged")
-    message: str = Field(..., description="Human-readable status message")
-    data: PlayerScoreCreate = Field(..., description="Stored player score record")

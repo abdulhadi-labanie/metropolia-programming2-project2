@@ -3,6 +3,7 @@ import { initKeyboardControls, getMovementDirection } from "./input.js";
 import { calculateCharacterPosition, findNearbyBin, findNearbyConveyorItem } from "./math.js";
 import { showGameOverModal } from "./ui.js";
 import { clearCanvas, drawContainers, drawCharacter, drawEnvironment, drawItems } from "./shapes.js";
+import { postPlayerResultAPI } from "./api.js";
 
 let gameState = null;
 let canvas = null;
@@ -217,4 +218,5 @@ async function handleGameOver() {
     console.log("Game Over! Final Data:", gameState.playerData);
 
     showGameOverModal(gameState.playerData);
+    await postPlayerResultAPI(gameState.playerData);
 }

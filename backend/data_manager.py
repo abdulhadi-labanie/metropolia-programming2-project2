@@ -37,16 +37,16 @@ def save_player_score(new_player: dict) -> str:
 
             if new_player["score"] > scores[index]["score"]:
                 scores[index] = new_player
-                logger.info("[%] Updated high score for player: %s", new_player["username"])
+                logger.info("[+] Updated high score for player: %s", new_player["username"])
             else:
-                logger.info("[%] Kept existing higher score for player: %s", new_player["username"])
+                logger.info("[+] Kept existing higher score for player: %s", new_player["username"])
                 return True
             break
 
     # storge new data
     if not player_exists:
         scores.append(new_player)
-        logger.info("[%] Added new player score: %s", new_player["username"])
+        logger.info("[+] Added new player score: %s", new_player["username"])
 
     scores.sort(key=lambda item: item["score"], reverse=True)
 
