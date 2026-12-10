@@ -1,7 +1,31 @@
 /**
+- Purpose: Preload an image asset once and return the HTMLImageElement.
+- Parameters: relativePath (String)
+- Return: HTMLImageElement
+ */
+function loadSprite(relativePath) {
+    const img = new Image();
+    img.src = new URL(relativePath, import.meta.url).href;
+    return img;
+}
+
+const ITEM_SPRITES = {
+    1: loadSprite("../sprites/plastic.png"),   // plastic
+    2: loadSprite("../sprites/glass.png"),     // glass
+    3: loadSprite("../sprites/bio.png"),       // bio
+    4: loadSprite("../sprites/cardboard.png")  // cardboard
+};
+
+const CHARACTER_SPRITES = {
+    up: loadSprite("../sprites/playerUp.png"),
+    down: loadSprite("../sprites/playerDown.png"),
+    left: loadSprite("../sprites/playerLeft.png"),
+    right: loadSprite("../sprites/playerRight.png")
+}
+
+/**
  * Purpose: Clear the entire canvas before drawing the next frame.
  * Parameters: ctx (CanvasRenderingContext2D), width (Number), height (Number)
- * Return: void
  */
 export function clearCanvas(ctx, width, height) {
     ctx.clearRect(0, 0, width, height);
@@ -10,7 +34,6 @@ export function clearCanvas(ctx, width, height) {
 /**
  * Purpose: Draw the conveyor belt, spawner box, MIXED WASTE zone, and the four top bins.
  * Parameters: ctx (CanvasRenderingContext2D), bins (Array<Object>)
- * Return: void
  */
 export function drawEnvironment(ctx, conveyor) {
     // To be completed by the UI/Shapes team member
@@ -34,7 +57,6 @@ export function drawEnvironment(ctx, conveyor) {
 /**
  * Purpose: Draw all active trash items with their temporary colors (1: purple, 2: blue, 3: green, 4: yellow).
  * Parameters: ctx (CanvasRenderingContext2D), containersArray (Array<Object>)
- * Return: void
  */
 export function drawContainers(ctx, containersArray) {
     for (let i = 0; i < containersArray.length; i++) {
@@ -61,55 +83,30 @@ export function drawContainers(ctx, containersArray) {
         ctx.fillRect(item.x, item.y, item.size, item.size);
     }
 }
-let itemImage = new Image();
-itemImage.src = new URL("../sprites/playerDown.png", import.meta.url).href;
+
+/**
+- Purpose: Draw each trash item using its preloaded sprite according to item.type.
+- Parameters: ctx (CanvasRenderingContext2D), itemsArray (Array<Object>)
+ */
 export function drawItems(ctx, itemsArray) {
     for (let count = 0; count < itemsArray.length; count++) {
         const item = itemsArray[count];
-        switch (item.type) {
-            case 1:
-                itemImage.src = new URL("../sprites/plastic.png", import.meta.url).href; // plastic
-                ctx.drawImage(itemImage, item.x, item.y, item.size, item.size);
-                break;
-            case 2:
-                itemImage.src = new URL("../sprites/glass.png", import.meta.url).href; // glass
-                ctx.drawImage(itemImage, item.x, item.y, item.size, item.size);
-                break;
-            case 3:
-                itemImage.src = new URL("../sprites/bio.png", import.meta.url).href; // bio
-                ctx.drawImage(itemImage, item.x, item.y, item.size, item.size);
-                break;
-            case 4:
-                itemImage.src = new URL("../sprites/cardboard.png", import.meta.url).href; // cardboard
-                ctx.drawImage(itemImage, item.x, item.y, item.size, item.size);
-                break;
+        const sprite = ITEM_SPRITES[item.type];
+
+        if (sprite && sprite.complete && sprite.naturalWidth > 0) {
+            ctx.drawImage(sprite, item.x, item.y, item.size, item.size);
         }
     }
 }
+
 /**
- * Purpose: Draw the player character as a red rectangle at its current coordinates.
- * Parameters: ctx (CanvasRenderingContext2D), character (Object)
- * Return: void
+- Purpose: Draw the player character using the preloaded directional sprite.
+- Parameters: ctx (CanvasRenderingContext2D), character (Object), direction (Object)
  */
-let characterImage = new Image();
-characterImage.src = new URL("../sprites/playerDown.png", import.meta.url).href;
 export function drawCharacter(ctx, character, direction) {
-    switch (direction.directionName) {
-        case "up":
-            characterImage.src = new URL("../sprites/playerUp.png", import.meta.url).href;
-            ctx.drawImage(characterImage, character.x, character.y, character.width, character.height);
-            break;
-        case "down":
-            characterImage.src = new URL("../sprites/playerDown.png", import.meta.url).href;
-            ctx.drawImage(characterImage, character.x, character.y, character.width, character.height);
-            break;
-        case "left":
-            characterImage.src = new URL("../sprites/playerLeft.png", import.meta.url).href;
-            ctx.drawImage(characterImage, character.x, character.y, character.width, character.height);
-            break;
-        case "right":
-            characterImage.src = new URL("../sprites/playerRight.png", import.meta.url).href;
-            ctx.drawImage(characterImage, character.x, character.y, character.width, character.height);
-            break;
+    const sprite = CHARACTER_SPRITES[direction.directionName] || CHARACTER_SPRITES.down;
+
+    if (sprite && sprite.complete && sprite.naturalWidth > 0) {
+        ctx.drawImage(sprite, character.x, character.y, character.width, character.height);
     }
 }
