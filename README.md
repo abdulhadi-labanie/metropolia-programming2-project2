@@ -137,7 +137,7 @@ python -m unittest backend/test_backend.py
 ## 👥 Team Members & Division of Work
 - **Abdulhadi Labanie:** Took the initiative in guiding the overall project architecture, task coordination, and technical workflow across the team—bridging frontend and backend modules, managing GitHub pull requests, and ensuring smooth integration of all game systems. Designed and built the Python Flask REST API (`/api/scores`), Pydantic data validation schemas, persistent JSON storage (`data_manager.py`), and backend unit tests. Implemented the frontend API client, the dynamic Scoreboard page, and login form validation/security. Also contributed heavily to core gameplay mechanics and bug fixes—including scoring, bonus time, conveyor item limits, single-item pickup logic, sprite rendering (player, items, and sorting bins), and containerized deployment via Docker and Render, and update README.
 - **Egor Usenko:** 
-- **Aliisa Majuri:** 
+- **Aliisa Majuri:**  Designed the login screen Html and CSS also the Game Over Modal and the Scoreboard Html and CSS.
 - **Mimosa Turunen:** Designed and implemented the main menu HTML and CSS, and created the initial project README documentation.
 
 ---
